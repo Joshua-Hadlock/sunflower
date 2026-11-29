@@ -1,0 +1,174 @@
+:root {
+  --ink: #2a241c;
+  /* Piano wood starts ~58.6% down the photo; vase base sits on that edge */
+  --ledge: 60%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background-color: #e4ddd2;
+  background-image: url("assets/piano.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+.stage {
+  min-height: 100svh;
+  position: relative;
+  overflow: visible;
+}
+
+/* Vase base sits on the piano ledge */
+.arrangement {
+  position: absolute;
+  left: 50%;
+  top: var(--ledge);
+  translate: -50% -100%;
+  width: min(460px, 90vw);
+  margin: 0;
+  z-index: 1;
+  animation: settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.still-life {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.table-shadow {
+  fill: rgba(20, 12, 6, 0.45);
+  animation: breathe-shadow 5s ease-in-out infinite;
+}
+
+.sunflower {
+  transform-origin: 0px 100px;
+  animation: sway 6.5s ease-in-out infinite;
+}
+
+.petals {
+  transform-origin: 0px 0px;
+}
+
+.petals--back {
+  animation: petal-drift 11s ease-in-out infinite reverse;
+  opacity: 0.88;
+}
+
+.petals--front {
+  animation: petal-drift 9s ease-in-out infinite;
+}
+
+.petal image {
+  filter: drop-shadow(0 2px 3px rgba(20, 12, 6, 0.28));
+}
+
+.petals--back .petal image {
+  filter: drop-shadow(0 3px 5px rgba(20, 12, 6, 0.34));
+}
+
+.center-disc {
+  filter: drop-shadow(0 3px 6px rgba(20, 12, 6, 0.35));
+}
+
+.vase__highlight {
+  animation: glaze-shine 5.5s ease-in-out infinite;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes petal-drift {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes breathe-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleX(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes glaze-shine {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrangement,
+  .table-shadow,
+  .sunflower,
+  .petals--back,
+  .petals--front,
+  .vase__highlight {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .arrangement {
+    width: min(380px, 94vw);
+  }
+}
+
+/* Wide viewports crop the photo differently; ledge sits lower */
+@media (min-aspect-ratio: 4/3) {
+  :root {
+    --ledge: 60%;
+  }
+
+  .arrangement {
+    width: min(420px, 46vw);
+  }
+}
