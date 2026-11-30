@@ -109,77 +109,11 @@
             />
           </g>
 
-          <!-- Sunflower head — oriented petals radiate from under the golf ball -->
+          <!-- Sunflower head — petals generated on load (odd or even count) -->
           <g transform="translate(200 235)">
             <g class="sunflower">
-              <!-- Back row: longer, offset 18°, drawn first so it sits behind -->
-              <g class="petals petals--back">
-                <g class="petal" transform="rotate(18)">
-                  <image href="assets/leaves/oriented/leaf-06.png" x="-44" y="-176" width="88" height="152" />
-                </g>
-                <g class="petal" transform="rotate(54)">
-                  <image href="assets/leaves/oriented/leaf-08.png" x="-38" y="-184" width="76" height="160" />
-                </g>
-                <g class="petal" transform="rotate(90)">
-                  <image href="assets/leaves/oriented/leaf-01.png" x="-42" y="-178" width="84" height="154" />
-                </g>
-                <g class="petal" transform="rotate(126)">
-                  <image href="assets/leaves/oriented/leaf-10.png" x="-30" y="-188" width="60" height="166" />
-                </g>
-                <g class="petal" transform="rotate(162)">
-                  <image href="assets/leaves/oriented/leaf-03.png" x="-44" y="-176" width="88" height="152" />
-                </g>
-                <g class="petal" transform="rotate(198)">
-                  <image href="assets/leaves/oriented/leaf-11.png" x="-44" y="-170" width="88" height="148" />
-                </g>
-                <g class="petal" transform="rotate(234)">
-                  <image href="assets/leaves/oriented/leaf-04.png" x="-40" y="-186" width="80" height="164" />
-                </g>
-                <g class="petal" transform="rotate(270)">
-                  <image href="assets/leaves/oriented/leaf-07.png" x="-44" y="-176" width="88" height="152" />
-                </g>
-                <g class="petal" transform="rotate(306)">
-                  <image href="assets/leaves/oriented/leaf-02.png" x="-38" y="-162" width="76" height="140" />
-                </g>
-                <g class="petal" transform="rotate(342)">
-                  <image href="assets/leaves/oriented/leaf-05.png" x="-28" y="-190" width="56" height="168" />
-                </g>
-              </g>
-
-              <!-- Front row -->
-              <g class="petals petals--front">
-                <g class="petal" transform="rotate(0)">
-                  <image href="assets/leaves/oriented/leaf-01.png" x="-38" y="-148" width="76" height="130" />
-                </g>
-                <g class="petal" transform="rotate(36)">
-                  <image href="assets/leaves/oriented/leaf-02.png" x="-34" y="-128" width="68" height="112" />
-                </g>
-                <g class="petal" transform="rotate(72)">
-                  <image href="assets/leaves/oriented/leaf-03.png" x="-40" y="-146" width="80" height="128" />
-                </g>
-                <g class="petal" transform="rotate(108)">
-                  <image href="assets/leaves/oriented/leaf-04.png" x="-36" y="-156" width="72" height="140" />
-                </g>
-                <g class="petal" transform="rotate(144)">
-                  <image href="assets/leaves/oriented/leaf-05.png" x="-24" y="-160" width="48" height="144" />
-                </g>
-                <g class="petal" transform="rotate(180)">
-                  <image href="assets/leaves/oriented/leaf-06.png" x="-40" y="-146" width="80" height="128" />
-                </g>
-                <g class="petal" transform="rotate(216)">
-                  <image href="assets/leaves/oriented/leaf-07.png" x="-40" y="-146" width="80" height="128" />
-                </g>
-                <g class="petal" transform="rotate(252)">
-                  <image href="assets/leaves/oriented/leaf-08.png" x="-34" y="-154" width="68" height="138" />
-                </g>
-                <g class="petal" transform="rotate(288)">
-                  <image href="assets/leaves/oriented/leaf-10.png" x="-26" y="-162" width="52" height="146" />
-                </g>
-                <g class="petal" transform="rotate(324)">
-                  <image href="assets/leaves/oriented/leaf-11.png" x="-40" y="-140" width="80" height="124" />
-                </g>
-              </g>
-
+              <g class="petals petals--back"></g>
+              <g class="petals petals--front"></g>
               <image
                 class="center-disc"
                 href="assets/leaves/leaf-09.png"
@@ -201,5 +135,6 @@
         </svg>
       </figure>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>

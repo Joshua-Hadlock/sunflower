@@ -84,8 +84,51 @@ body {
   filter: drop-shadow(0 3px 5px rgba(20, 12, 6, 0.34));
 }
 
+.petal--interactive {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.petal__hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.petal--interactive:focus-visible .petal__hit {
+  stroke: rgba(42, 36, 28, 0.35);
+  stroke-width: 2;
+}
+
+.fallen-leaves {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.fallen-leaf {
+  position: fixed;
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  transform-origin: center center;
+  filter: drop-shadow(0 4px 6px rgba(20, 12, 6, 0.35));
+  will-change: transform;
+}
+
+.fallen-leaf--landed {
+  position: fixed;
+  will-change: auto;
+  filter: drop-shadow(0 2px 3px rgba(20, 12, 6, 0.4));
+}
+
+/* Golf ball sits on top visually but must not steal petal clicks */
 .center-disc {
   filter: drop-shadow(0 3px 6px rgba(20, 12, 6, 0.35));
+  pointer-events: none;
 }
 
 .vase__highlight {
